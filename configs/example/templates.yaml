@@ -11,3 +11,43 @@ cancer:
   gt_columns: ["Cancer_LB", "Cancer_RB"]
   parse_response: "parse_functions/example/cancer.py"
   question_name: "Cancer"
+
+primary_site:
+  question: "What is the primary site (organ) described in this pathology report?\nOutput only a JSON object in the following format: {\"Primary_Site\": \"...\"}.\nIf the primary site is not explicitly stated, output {\"Primary_Site\": \"unknown\"}.\nDo not provide explanations or output anything else."
+  gt_columns: ["Primary_Site"]
+  parse_response: "parse_functions/example/default.py"
+  preamble: "You are an experienced pathologist. Answer the question using the pathology report below. Base the answer on the report only. Do not add any additional information."
+  response_start: "My answer is:"
+  question_name: "Primary Site"
+
+specimen_type:
+  question: "What is the specimen type or procedure described in this pathology report (e.g., biopsy, excision, resection, partial nephrectomy)?\nOutput only a JSON object in the following format: {\"Specimen_Type\": \"...\"}.\nIf the specimen type or procedure is not explicitly stated, output {\"Specimen_Type\": \"unknown\"}.\nDo not provide explanations or output anything else."
+  gt_columns: ["Specimen_Type"]
+  parse_response: "parse_functions/example/default.py"
+  preamble: "You are an experienced pathologist. Answer the question using the pathology report below. Base the answer on the report only. Do not add any additional information."
+  response_start: "My answer is:"
+  question_name: "Specimen Type"
+
+histologic_diagnosis:
+  question: "What is the primary diagnosis / histologic type stated in this pathology report (e.g., adenocarcinoma, squamous cell carcinoma, melanoma)?\nOutput only a JSON object in the following format: {\"Histologic_Diagnosis\": \"...\"}.\nIf the diagnosis is not explicitly stated, output {\"Histologic_Diagnosis\": \"unknown\"}.\nDo not provide explanations or output anything else."
+  gt_columns: ["Histologic_Diagnosis"]
+  parse_response: "parse_functions/example/default.py"
+  preamble: "You are an experienced pathologist. Answer the question using the pathology report below. Base the answer on the report only. Do not add any additional information."
+  response_start: "My answer is:"
+  question_name: "Histologic Diagnosis"
+
+malignancy:
+  question: "Does this pathology report indicate malignant tumor (cancer) is present?\nOutput only a JSON object in the following format: {\"Malignancy\": \"malignant\"|\"benign\"|\"no_tumor\"|\"uncertain\"}.\nIf the report does not clearly state this, use \"uncertain\".\nDo not provide explanations or output anything else."
+  gt_columns: ["Malignancy"]
+  parse_response: "parse_functions/example/default.py"
+  preamble: "You are an experienced pathologist. Answer the question using the pathology report below. Base the answer on the report only. Do not add any additional information."
+  response_start: "My answer is:"
+  question_name: "Malignancy"
+
+grade:
+  question: "What is the tumor grade stated in this pathology report?\nOutput only a JSON object in the following format: {\"Grade\": \"G1\"|\"G2\"|\"G3\"|\"G4\"|\"low_grade\"|\"high_grade\"|\"unknown\"}.\nIf grade is not explicitly stated, output {\"Grade\": \"unknown\"}.\nDo not provide explanations or output anything else."
+  gt_columns: ["Grade"]
+  parse_response: "parse_functions/example/default.py"
+  preamble: "You are an experienced pathologist. Answer the question using the pathology report below. Base the answer on the report only. Do not add any additional information."
+  response_start: "My answer is:"
+  question_name: "Grade"
